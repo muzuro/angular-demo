@@ -1,0 +1,8 @@
+<input
+  class="search-input"
+  type="search"
+  [ngModel]="value"
+  (ngModelChange)="onInput($event)"
+  placeholder="Search posts by title or content..."
+  aria-label="Search posts"
+/>

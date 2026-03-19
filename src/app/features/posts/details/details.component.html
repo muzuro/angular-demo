@@ -1,0 +1,39 @@
+<div class="details-page">
+  <header class="header">
+    <a routerLink="/" class="back-link">
+      <span class="back-icon">←</span> Back to posts
+    </a>
+  </header>
+
+  <div class="content">
+    @if (post$ | async; as post) {
+      <div class="details-card">
+        <h1 class="post-title">{{ post.title }}</h1>
+
+        <div class="post-meta">
+      <span class="meta-item">
+        <strong>Post ID:</strong> {{ post.id }}
+      </span>
+          <span class="meta-item">
+        <strong>User ID:</strong> {{ post.userId }}
+      </span>
+        </div>
+
+        <div class="post-body">
+          <p>{{ post.body }}</p>
+        </div>
+
+        <footer class="details-footer">
+          <button class="action-btn" (click)="alert('Edit...')">✏️ Edit</button>
+          <button class="action-btn danger" (click)="alert('Delete...')">🗑️ Delete</button>
+        </footer>
+      </div>
+    } @else {
+      <div class="details-card not-found">
+        <h1>⚠️ Post not found</h1>
+        <p>The post you're looking for doesn't exist or has been deleted.</p>
+        <a routerLink="/" class="back-link-btn">Go back to dashboard</a>
+      </div>
+    }
+  </div>
+</div>

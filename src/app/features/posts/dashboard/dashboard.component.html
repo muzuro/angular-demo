@@ -1,0 +1,38 @@
+<div class="dashboard">
+  <header class="header">
+    <h1>📝 Posts Dashboard</h1>
+    <p class="subtitle">Find and explore posts</p>
+  </header>
+
+  <div class="search-container">
+    <search-input (searchChanged)="searchControl.setValue($event)" />
+  </div>
+
+  <div class="results-container">
+    <div *ngIf="posts$ | async as posts">
+      <div class="empty-state" *ngIf="posts.length === 0">
+        <p>No posts found. Try a different search.</p>
+      </div>
+
+      <div class="cards-grid" *ngIf="posts.length > 0">
+        <article
+          class="card"
+          *ngFor="let post of posts; trackBy: trackByPostId"
+          (click)="openDetails(post)"
+          role="button"
+          tabindex="0"
+          (keydown.enter)="openDetails(post)"
+        >
+          <div class="card-content">
+            <h2 class="card-title">{{ post.title }}</h2>
+            <p class="card-body">{{ post.body }}</p>
+          </div>
+          <footer class="card-footer">
+            <small>ID: {{ post.id }}</small>
+            <span class="user-badge">User {{ post.userId }}</span>
+          </footer>
+        </article>
+      </div>
+    </div>
+  </div>
+</div>
